@@ -1,0 +1,150 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Select a Typhur base station",
+        "description": "Make sure the base station is switched on, within Bluetooth range, and not connected to the Typhur app. Stand by it: the next step pairs it, and you will need to tap **OK** on its screen.",
+        "data": {
+          "address": "Base station"
+        }
+      },
+      "bluetooth_confirm": {
+        "description": "Do you want to set up {name}?\n\nStand by the base station: the next step pairs it, and you will need to tap **OK** on its screen."
+      },
+      "not_confirmed": {
+        "title": "Pairing wasn't confirmed",
+        "description": "{name} didn't confirm the pairing. The base waits about 30 seconds for **OK** to be tapped while its Bluetooth symbol blinks quickly.",
+        "menu_options": {
+          "pair": "Try again",
+          "skip": "Add it without pairing (pair later)"
+        }
+      },
+      "cannot_connect": {
+        "title": "Couldn't connect",
+        "description": "Home Assistant couldn't connect to {name}. Make sure it is switched on, within range of a Bluetooth adapter or proxy, and not connected to the Typhur app on a phone.",
+        "menu_options": {
+          "pair": "Try again",
+          "skip": "Add it without pairing (pair later)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Pair the base station again",
+        "description": "{name} needs to be paired with Home Assistant again, for example because it was reset or paired with something else. Stand by the base: you will need to tap **OK** on its screen."
+      }
+    },
+    "abort": {
+      "already_configured": "This base station is already configured.",
+      "already_in_progress": "Setup for this base station is already in progress.",
+      "no_devices_found": "No Typhur base stations were found. Switch the base on and make sure it is in range of a Bluetooth adapter or proxy.",
+      "not_supported": "This device does not look like a Typhur base station.",
+      "reauth_successful": "The base station is paired again."
+    },
+    "progress": {
+      "pair": "Connecting to {name}…\n\nWhen the base's Bluetooth symbol starts blinking quickly, tap **OK** on the base station. It waits about 30 seconds."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Typhur base station",
+        "data": {
+          "temperature_unit": "Base display unit"
+        },
+        "data_description": {
+          "temperature_unit": "The base station switches its own display to this unit each time Home Assistant connects, as it does with the Typhur app. Readings in Home Assistant follow your Home Assistant units either way."
+        }
+      }
+    }
+  },
+  "selector": {
+    "temperature_unit": {
+      "options": {
+        "F": "Fahrenheit (°F)",
+        "C": "Celsius (°C)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_status": {
+        "name": "Battery status",
+        "state": {
+          "normal": "Normal",
+          "charging": "Charging",
+          "charged": "Charged"
+        }
+      },
+      "base_status": {
+        "name": "Status",
+        "state": {
+          "online": "Online",
+          "offline": "Offline",
+          "cooking": "Cooking",
+          "error": "Error",
+          "upgrading": "Updating firmware",
+          "probe-pairing": "Pairing a probe"
+        }
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi signal"
+      },
+      "connection": {
+        "name": "Connection"
+      },
+      "probe_temperature": {
+        "name": "Probe {probe} temperature"
+      },
+      "probe_ambient_temperature": {
+        "name": "Probe {probe} ambient temperature"
+      },
+      "probe_target_temperature": {
+        "name": "Probe {probe} target temperature"
+      },
+      "probe_battery": {
+        "name": "Probe {probe} battery"
+      },
+      "probe_cooking_state": {
+        "name": "Probe {probe} state",
+        "state": {
+          "standby": "Standby",
+          "searching": "Searching",
+          "charging": "Charging",
+          "charged": "Charged",
+          "cooking": "Cooking",
+          "ready": "Ready",
+          "remove": "Remove from heat",
+          "resting": "Resting",
+          "overheat": "Overheated",
+          "error": "Error",
+          "lost": "Lost"
+        }
+      },
+      "probe_elapsed": {
+        "name": "Probe {probe} cook time"
+      },
+      "probe_remaining": {
+        "name": "Probe {probe} time remaining"
+      },
+      "probe_sensor_temperature": {
+        "name": "Probe {probe} sensor {sensor}"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Connected"
+      },
+      "wifi_configured": {
+        "name": "Wi-Fi configured"
+      },
+      "probe_problem": {
+        "name": "Probe {probe} problem"
+      }
+    },
+    "button": {
+      "probe_find": {
+        "name": "Find probe {probe}"
+      }
+    }
+  }
+}

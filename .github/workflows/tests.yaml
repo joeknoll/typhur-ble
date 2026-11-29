@@ -1,0 +1,26 @@
+# Unit tests for the protocol and zstd modules (no Home Assistant needed).
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test tools
+        run: |
+          sudo apt-get install -y zstd
+          pip install pytest
+      - name: Run tests
+        run: python -m pytest tests/ -v
