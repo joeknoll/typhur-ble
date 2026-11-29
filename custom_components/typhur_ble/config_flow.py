@@ -43,7 +43,7 @@ from .const import (
     LOCAL_NAME_PREFIXES,
 )
 from .device import PairingNotConfirmed, TyphurBase
-from .protocol import MODEL_NAMES, model_from_name, parse_advertisement
+from .protocol import APPLIANCE_TYPES, MODEL_NAMES, model_from_name, parse_advertisement
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -53,7 +53,14 @@ class BaseNotFound(BleakError):
 
 
 def is_typhur(info: BluetoothServiceInfoBleak) -> bool:
-    """Match a base's advertisement; mirrors the manifest.json matchers."""
+    """Match a base's advertisement; mirrors the manifest.json matchers.
+
+    Typhur air fryers and ovens use the same advertisement format, so they
+    are excluded by their advertised device type.
+    """
+    advertisement = parse_advertisement(info.manufacturer_data)
+    if advertisement is not None and advertisement.device_type in APPLIANCE_TYPES:
+        return False
     name = info.name or ""
     if name.startswith(LOCAL_NAME_PREFIXES):
         return True

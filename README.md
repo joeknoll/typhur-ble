@@ -26,7 +26,7 @@ in Home Assistant.
 | WT10 | Typhur Sync Gold Lite | 1 |
 
 The probes don't connect to Home Assistant themselves; the base station
-relays their readings. Typhur's air fryers and ovens are not supported.
+relays their readings. Typhur's air fryers and ovens only use Bluetooth for setting the Wi-Fi and are not supported by this integration.
 
 ## Requirements
 

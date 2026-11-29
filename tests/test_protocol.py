@@ -255,6 +255,14 @@ def test_parse_advertisement():
     assert adv.probe_states == (3, 6, 1, 2)
 
 
+def test_appliance_advertisement_is_not_a_base():
+    # Type 11 is the AF04 air fryer: parsed, but no thermometer model.
+    buf = bytes([11]) + b"AF04XXXXXXXX".ljust(20, b"\0") + bytes([1, 0, 0, 0])
+    adv = protocol.parse_advertisement({int.from_bytes(buf[:2], "little"): buf[2:]})
+    assert adv.model is None
+    assert adv.device_type in protocol.APPLIANCE_TYPES
+
+
 def test_parse_advertisement_empty():
     assert protocol.parse_advertisement({}) is None
 

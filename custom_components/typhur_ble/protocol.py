@@ -105,6 +105,15 @@ ADVERTISED_TYPES: dict[int, str] = {
     17: "WT13",
 }
 
+# Typhur appliances sharing the advertisement format. The app only uses BLE to
+# put these on Wi-Fi and controls them through the cloud, so they aren't bases.
+APPLIANCE_TYPES: dict[int, str] = {
+    0: "AF03",  # Dome air fryer
+    11: "AF04",  # Dome 2 air fryer
+    14: "CV03",  # oven
+    15: "AF13",
+}
+
 MODEL_NAMES: dict[str, str] = {
     "WT01": "Sync One",
     "WT03": "Sync Dual",
