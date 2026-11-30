@@ -19,6 +19,11 @@ CONF_MODEL: Final = "model"
 # Option: the temperature unit the base's display is set to. The base adopts
 # the unit sent at the start of every session, as it does with the phone app.
 CONF_TEMPERATURE_UNIT: Final = "temperature_unit"
+# Option values (selector options must be lowercase translation keys), and the
+# unit letter the base expects for each.
+UNIT_FAHRENHEIT: Final = "fahrenheit"
+UNIT_CELSIUS: Final = "celsius"
+BASE_UNITS: Final = {UNIT_FAHRENHEIT: "F", UNIT_CELSIUS: "C"}
 
 # --- Advertisement (discovery) ---------------------------------------------
 # Keep these in sync with the "bluetooth" matchers in manifest.json.

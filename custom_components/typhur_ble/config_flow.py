@@ -31,7 +31,7 @@ from homeassistant.helpers.selector import (
     SelectSelectorMode,
 )
 
-from . import default_temperature_unit
+from . import base_temperature_unit, default_temperature_unit
 from .const import (
     ADVERTISED_SERVICE_UUID,
     CONF_MODEL,
@@ -39,6 +39,8 @@ from .const import (
     CONF_TEMPERATURE_UNIT,
     CONF_USER_ID,
     DOMAIN,
+    UNIT_CELSIUS,
+    UNIT_FAHRENHEIT,
     GENERIC_NAME_PREFIXES,
     LOCAL_NAME_PREFIXES,
 )
@@ -236,7 +238,7 @@ class TyphurConfigFlow(ConfigFlow, domain=DOMAIN):
             self._title or self._address,
             user_id=self._user_id,
             model=self._model,
-            temperature_unit=default_temperature_unit(self.hass),
+            temperature_unit="C" if default_temperature_unit(self.hass) == UNIT_CELSIUS else "F",
         )
         base.set_ble_device(ble_device)
         if info := async_last_service_info(self.hass, self._address, connectable=True):
@@ -306,8 +308,10 @@ class TyphurOptionsFlow(OptionsFlow):
     ) -> ConfigFlowResult:
         if user_input is not None:
             return self.async_create_entry(data=user_input)
-        current = self.config_entry.options.get(
-            CONF_TEMPERATURE_UNIT, default_temperature_unit(self.hass)
+        current = (
+            UNIT_CELSIUS
+            if base_temperature_unit(self.hass, self.config_entry) == "C"
+            else UNIT_FAHRENHEIT
         )
         return self.async_show_form(
             step_id="init",
@@ -315,7 +319,7 @@ class TyphurOptionsFlow(OptionsFlow):
                 {
                     vol.Required(CONF_TEMPERATURE_UNIT, default=current): SelectSelector(
                         SelectSelectorConfig(
-                            options=["F", "C"],
+                            options=[UNIT_FAHRENHEIT, UNIT_CELSIUS],
                             translation_key=CONF_TEMPERATURE_UNIT,
                             mode=SelectSelectorMode.LIST,
                         )
