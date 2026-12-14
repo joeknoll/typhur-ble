@@ -142,8 +142,8 @@
       }
     },
     "button": {
-      "probe_find": {
-        "name": "Find probe {probe}"
+      "probe_reconnect": {
+        "name": "Reconnect probe {probe}"
       }
     }
   }

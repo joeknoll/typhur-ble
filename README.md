@@ -136,6 +136,7 @@ Probe 1 and the bright probe is Probe 2):
 | Probe *n* cook time | Sensor | Time since the cook started. |
 | Probe *n* time remaining | Sensor | Estimated time until the target is reached. |
 | Probe *n* problem | Binary sensor | On when the probe reports a failed sensor, overheating or an error. Its attributes list the failed sensors. |
+| Reconnect probe *n* | Button | Tells the base station to search for the probe and reconnect to it. The probe shows *Searching*, then its real state. Useful when a probe is stuck at *Disconnected* or *Lost*. |
 
 Temperatures are reported in °F with two decimals, and Home Assistant
 converts them to the units your system uses. Temperature entities show
@@ -148,8 +149,6 @@ device page if you want them:
   each probe. The probe temperature is normally the lowest of these.
 - **Wi-Fi signal**, **Wi-Fi configured** and **Connection**: the base
   station's Wi-Fi state.
-- **Find probe *n*** (experimental). Sends the app's "find probe" command.
-  It hasn't been confirmed on a base station yet.
 
 ## Options
 

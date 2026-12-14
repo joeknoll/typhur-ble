@@ -348,8 +348,8 @@ class TyphurBase:
             return True
         return False
 
-    async def find_probe(self, color: str) -> None:
-        """Ask the base to identify a probe (<MODEL>:probe:search)."""
+    async def reconnect_probe(self, color: str) -> None:
+        """Ask the base to re-scan for and reconnect to a probe (<MODEL>:probe:search)."""
         if not self.model:
             raise BleakError("the base's model isn't known yet")
         if not self.connected:

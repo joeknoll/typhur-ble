@@ -13,13 +13,12 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from . import TyphurConfigEntry
 from .entity import TyphurProbeEntity, probe_slots
 
-# Sends <MODEL>:probe:search, the app's "find probe" command. Disabled by
-# default until it has been confirmed on a base.
-FIND_PROBE = ButtonEntityDescription(
-    key="find",
-    translation_key="probe_find",
+# Sends <MODEL>:probe:search: asks the base to re-scan for / reconnect to the
+# probe. The probe will enter "searching" and then should settle on its real state.
+RECONNECT_PROBE = ButtonEntityDescription(
+    key="reconnect",
+    translation_key="probe_reconnect",
     entity_category=EntityCategory.CONFIG,
-    entity_registry_enabled_default=False,
 )
 
 
@@ -30,16 +29,16 @@ async def async_setup_entry(
 ) -> None:
     coordinator = entry.runtime_data
     async_add_entities(
-        TyphurFindProbeButton(coordinator, FIND_PROBE, slot) for slot in probe_slots(coordinator.base)
+        TyphurReconnectProbeButton(coordinator, RECONNECT_PROBE, slot) for slot in probe_slots(coordinator.base)
     )
 
 
-class TyphurFindProbeButton(TyphurProbeEntity, ButtonEntity):
+class TyphurReconnectProbeButton(TyphurProbeEntity, ButtonEntity):
     async def async_press(self) -> None:
         probe = self.probe
         if probe is None or probe.color is None:
             raise HomeAssistantError(f"Probe {self.slot} hasn't been reported by the base")
         try:
-            await self.base.find_probe(probe.color)
+            await self.base.reconnect_probe(probe.color)
         except (BleakError, TimeoutError) as err:
             raise HomeAssistantError(f"Couldn't reach the base: {err}") from err
