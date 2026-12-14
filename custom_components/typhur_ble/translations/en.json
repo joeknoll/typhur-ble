@@ -52,7 +52,7 @@
           "temperature_unit": "Base display unit"
         },
         "data_description": {
-          "temperature_unit": "The base station switches its own display to this unit each time Home Assistant connects, as it does with the Typhur app. Readings in Home Assistant follow your Home Assistant units either way."
+          "temperature_unit": "The base station switches its own display to this unit each time Home Assistant connects, as it does with the Typhur app. Fahrenheit also sets inches and ounces; Celsius sets centimeters and grams. Readings in Home Assistant follow your Home Assistant units either way."
         }
       }
     }

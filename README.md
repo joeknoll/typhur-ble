@@ -158,6 +158,9 @@ Assistant connects, the same way it does when the Typhur app connects. It
 defaults to the temperature unit of your Home Assistant system. The readings
 in Home Assistant follow your Home Assistant units either way.
 
+The base's length and weight units are set at the same time: Fahrenheit
+sets inches and ounces, and Celsius sets centimeters and grams.
+
 ## Troubleshooting
 
 ### The base station isn't discovered
