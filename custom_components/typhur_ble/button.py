@@ -14,7 +14,9 @@ from . import TyphurConfigEntry
 from .entity import TyphurProbeEntity, probe_slots
 
 # Sends <MODEL>:probe:search: asks the base to re-scan for / reconnect to the
-# probe. The probe will enter "searching" and then should settle on its real state.
+# probe. Confirmed on a WT10 base (firmware 24): after a press the probe reports
+# "searching", then settles on its real state ("cooking", "charged", etc). The Typhur app sends the same
+# command for every model, but only the WT10 has been tested with this button.
 RECONNECT_PROBE = ButtonEntityDescription(
     key="reconnect",
     translation_key="probe_reconnect",

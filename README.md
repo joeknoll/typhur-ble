@@ -136,7 +136,7 @@ Probe 1 and the bright probe is Probe 2):
 | Probe *n* cook time | Sensor | Time since the cook started. |
 | Probe *n* time remaining | Sensor | Estimated time until the target is reached. |
 | Probe *n* problem | Binary sensor | On when the probe reports a failed sensor, overheating or an error. Its attributes list the failed sensors. |
-| Reconnect probe *n* | Button | Tells the base station to search for the probe and reconnect to it. The probe shows *Searching*, then its real state. Useful when a probe is stuck at *Disconnected* or *Lost*. |
+| Reconnect probe *n* | Button | Tells the base station to search for the probe and reconnect to it. Useful when a probe is stuck at *Disconnected* or *Lost*. Confirmed on a WT10 (Sync Gold Lite) base with firmware 24: after a press, the probe shows *Searching* and then returns to its real state ("cooking", "charged", etc). Other models use the same command in Typhur's app but haven't been tested with this button yet. |
 
 Temperatures are reported in °F with two decimals, and Home Assistant
 converts them to the units your system uses. Temperature entities show
