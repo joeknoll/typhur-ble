@@ -12,6 +12,7 @@
       "connectable": true
     }
   ],
+  "categories": ["appliances_cleaning.cooking"],
   "codeowners": ["@joeknoll"],
   "config_flow": true,
   "dependencies": ["bluetooth_adapters"],
