@@ -320,6 +320,24 @@ def test_paired_base_uses_direct_session():
     _run(scenario())
 
 
+def test_notifications_delivered_twice():
+    async def scenario():
+        fake = FakeBase(owner="111111111111111111")
+        notify = fake.client.notify
+
+        def notify_twice(frame: bytes) -> None:
+            notify(frame)
+            notify(frame)
+
+        fake.client.notify = notify_twice
+        base, _ = _make(fake, has_user=True, user_id="111111111111111111", paired=True)
+        await base.connect()
+        assert _trust(fake) == [("direct", "111111111111111111")]
+        assert base.status is not None
+
+    _run(scenario())
+
+
 def test_reconnect_after_pairing_is_direct():
     async def scenario():
         fake = FakeBase()
