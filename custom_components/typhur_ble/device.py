@@ -458,7 +458,6 @@ class TyphurBase:
     # -- receiving ---------------------------------------------------------
 
     def _handle_notification(self, _char: BleakGATTCharacteristic, data: bytearray) -> None:
-        self.last_message_monotonic = time.monotonic()
         try:
             payloads = self._assembler.feed(bytes(data))
         except ProtocolError as err:
@@ -477,6 +476,9 @@ class TyphurBase:
             except (ProtocolError, ValueError) as err:
                 _LOGGER.debug("%s: undecodable payload %s: %s", self.address, payload.hex(" "), err)
                 continue
+            # Only a decoded message counts as a sign of life, so the watchdog
+            # reconnects when a link delivers nothing but garbage.
+            self.last_message_monotonic = time.monotonic()
             _LOGGER.debug("%s: received %s", self.address, message)
             changed |= self._handle_message(message)
         if changed:

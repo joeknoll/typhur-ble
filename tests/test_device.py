@@ -418,6 +418,26 @@ def test_model_specific_status_request_fallback():
     _run(scenario())
 
 
+def test_only_decoded_messages_count_as_activity():
+    async def scenario():
+        fake = FakeBase()
+        base, _ = _make(fake, has_user=False)
+        await base.connect(pair=True)
+        payload = protocol.pack_envelope(b'{"cmdType": "test"}')
+        (good,) = protocol.build_frames(payload, 0, 200)
+        (corrupt,) = protocol.build_frames(payload[:-1], 1, 200)
+        encrypted = bytes([protocol.FRAME_TYPE_CUSTOM_DATA, protocol.FC_ENCRYPTED, 2, 1, 0])
+
+        base.last_message_monotonic = 0.0
+        fake.client.notify(corrupt)
+        fake.client.notify(encrypted)
+        assert base.last_message_monotonic == 0.0
+        fake.client.notify(good)
+        assert base.last_message_monotonic > 0.0
+
+    _run(scenario())
+
+
 def test_command_fields():
     async def scenario():
         fake = FakeBase()

@@ -184,7 +184,9 @@ class TyphurCoordinator:
             now = time.monotonic()
             last_message = base.last_message_monotonic
             if last_message is not None and now - last_message > STALE_DATA_SECONDS:
-                _LOGGER.debug("%s: no data for %ss, reconnecting", base.address, STALE_DATA_SECONDS)
+                _LOGGER.debug(
+                    "%s: no readable data for %ss, reconnecting", base.address, STALE_DATA_SECONDS
+                )
                 await base.disconnect()
                 self._async_schedule_connect()
                 return
