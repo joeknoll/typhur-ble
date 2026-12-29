@@ -13,18 +13,21 @@ from .protocol import MAX_PROBES, MODEL_NAMES, MODEL_PROBE_COUNTS, ProbeStatus
 
 def device_info(coordinator: TyphurCoordinator) -> DeviceInfo:
     base = coordinator.base
-    info = DeviceInfo(
+    # Passed to the constructor only when known: Home Assistant deprecated
+    # setting DeviceInfo fields as dictionary items (removed in 2027.12).
+    optional: dict[str, str] = {}
+    if base.model:
+        optional["model"] = MODEL_NAMES.get(base.model, base.model)
+        optional["model_id"] = base.model
+    if base.advertisement and base.advertisement.serial:
+        optional["serial_number"] = base.advertisement.serial
+    return DeviceInfo(
         identifiers={(DOMAIN, base.address)},
         connections={(CONNECTION_BLUETOOTH, base.address)},
         manufacturer=MANUFACTURER,
         name=coordinator.entry.title,
+        **optional,
     )
-    if base.model:
-        info["model"] = MODEL_NAMES.get(base.model, base.model)
-        info["model_id"] = base.model
-    if base.advertisement and base.advertisement.serial:
-        info["serial_number"] = base.advertisement.serial
-    return info
 
 
 def probe_slots(base: TyphurBase) -> range:

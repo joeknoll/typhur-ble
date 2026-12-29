@@ -21,5 +21,5 @@
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/joeknoll/typhur-ble/issues",
   "requirements": [],
-  "version": "0.2.1"
+  "version": "0.2.2"
 }
