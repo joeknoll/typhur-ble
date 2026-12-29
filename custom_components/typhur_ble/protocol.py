@@ -277,11 +277,13 @@ class FrameAssembler:
         self._buffer = bytearray()
         self._fragments = bytearray()
         self._fragment_type: int | None = None
+        self._last_frame: Frame | None = None
 
     def reset(self) -> None:
         self._buffer.clear()
         self._fragments.clear()
         self._fragment_type = None
+        self._last_frame = None
 
     def feed(self, data: bytes) -> list[tuple[int, bytes]]:
         """Add notification bytes; return completed (frame type, payload) pairs."""
@@ -300,6 +302,12 @@ class FrameAssembler:
                 bytes(self._buffer[FRAME_HEADER_LEN : FRAME_HEADER_LEN + length]),
             )
             del self._buffer[:total]
+            # Notifications can arrive twice (seen on BlueZ after a reconnect).
+            # The sequence number makes consecutive frames differ, so an
+            # identical one is a repeat.
+            if frame == self._last_frame:
+                continue
+            self._last_frame = frame
             if frame.control & FC_ENCRYPTED:
                 raise ProtocolError("encrypted BluFi frame (security negotiation is not supported)")
             if frame.control & FC_FRAGMENT:

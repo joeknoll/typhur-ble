@@ -109,6 +109,20 @@ def test_assembler_round_trip_split_notifications():
     assert results == [(0x4D, payload)]
 
 
+def test_assembler_drops_repeated_frames():
+    payload = protocol.pack_envelope(json.dumps(_status_message()).encode())
+    assembler = protocol.FrameAssembler()
+    results = []
+    sequence = 250  # the 8-bit sequence number wraps during the second message
+    for _ in range(2):
+        frames = protocol.build_frames(payload, sequence, 100)
+        sequence = (sequence + len(frames)) & 0xFF
+        for frame in frames:
+            results += assembler.feed(frame)
+            results += assembler.feed(frame)
+    assert results == [(0x4D, payload)] * 2
+
+
 def test_assembler_rejects_encrypted_frames():
     with pytest.raises(protocol.ProtocolError):
         protocol.FrameAssembler().feed(bytes([0x4D, protocol.FC_ENCRYPTED, 0, 1, 0]))
